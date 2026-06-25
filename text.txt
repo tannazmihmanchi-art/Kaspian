@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>پنل مدیریت</title>
+
+<style>
+body{
+    font-family:tahoma,sans-serif;
+    background:#f4f4f4;
+    margin:0;
+    padding:0;
+}
+
+.login-box,.dashboard{
+    max-width:500px;
+    margin:50px auto;
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 0 10px rgba(0,0,0,.1);
+}
+
+h2{
+    text-align:center;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+    border:1px solid #ccc;
+    border-radius:8px;
+    box-sizing:border-box;
+}
+
+button{
+    width:100%;
+    padding:10px;
+    border:none;
+    border-radius:8px;
+    background:#6b4f3b;
+    color:white;
+    cursor:pointer;
+}
+
+button:hover{
+    opacity:.9;
+}
+
+.dashboard{
+    display:none;
+}
+
+.card{
+    background:#fafafa;
+    border:1px solid #ddd;
+    padding:10px;
+    margin:10px 0;
+    border-radius:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="login-box" id="loginBox">
+    <h2>ورود مدیر</h2>
+
+    <input type="text" id="username" placeholder="نام کاربری">
+
+    <input type="password" id="password" placeholder="رمز عبور">
+
+    <button onclick="login()">ورود</button>
+</div>
+
+<div class="dashboard" id="dashboard">
+
+    <h2>پنل مدیریت سایت</h2>
+
+    <div class="card">
+        <h3>آمار</h3>
+        <p>تعداد نظرسنجی‌ها: <span id="count">0</span></p>
+    </div>
+
+    <div class="card">
+        <h3>نظرسنجی‌ها</h3>
+        <div id="surveyList"></div>
+    </div>
+
+</div>
+
+<script>
+
+const surveys = [
+    "عالی بود",
+    "خوب بود",
+    "متوسط بود"
+];
+
+function login(){
+
+    let user = document.getElementById("username").value;
+    let pass = document.getElementById("password").value;
+
+    if(user==="admin" && pass==="1234"){
+
+        document.getElementById("loginBox").style.display="none";
+        document.getElementById("dashboard").style.display="block";
+
+        loadData();
+
+    }else{
+        alert("نام کاربری یا رمز اشتباه است");
+    }
+}
+
+function loadData(){
+
+    document.getElementById("count").innerText = surveys.length;
+
+    let list = document.getElementById("surveyList");
+
+    list.innerHTML="";
+
+    surveys.forEach(item=>{
+        list.innerHTML += `<div class="card">${item}</div>`;
+    });
+
+}
+
+</script>
+
+</body>
+</html>
